@@ -17,12 +17,12 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Install Python and uv with caching
-        uses: astral-sh/setup-uv@v7
+        uses: astral-sh/setup-uv@v10.4.0
         with:
-          version: ">=0.9.18,<0.10.0"
+          version: ">=0.13.10,<0.14.0"
           python-version: ${{ matrix.python-version }}
           enable-cache: true
           cache-dependency-glob: "pyproject.toml"
@@ -33,15 +33,15 @@ jobs:
       - name: Ruff Check
         id: ruff
         run: |
-          uv run ruff check --output-format=github .
-          uv run ruff format --check .
+          uv run --group cpu ruff check --output-format=github .
+          uv run --group cpu ruff format --check .
 
       - name: Run Tests
         id: pytest
         run: |
           REPORT="$(mktemp)"
           echo "report-path=$REPORT" >> $GITHUB_OUTPUT
-          uv run pytest -v -m cpu --md=$REPORT
+          uv run --group cpu pytest -v -m cpu --md=$REPORT
 
       # Modified from https://github.com/pavelzw/pytest-action, MIT License
       - name: Add report to summary
