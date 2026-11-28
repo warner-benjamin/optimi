@@ -87,7 +87,7 @@ class LaProp(OptimiOptimizer):
         )
         super().__init__(params, defaults)
 
-        if "foreach" in kwargs:
+        if kwargs.get("foreach", False):
             warn(
                 "Parameter `foreach` is deprecated in favor of the faster `triton` implementation. LaProp does not support foreach.",
                 " Don't pass `foreach` when initializing LaProp to silence this warning.",
