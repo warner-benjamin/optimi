@@ -51,6 +51,7 @@ optimi implements the following optimizers:
 - [Adam](https://optimi.benjaminwarner.dev/optimizers/adam)
 - [AdamW](https://optimi.benjaminwarner.dev/optimizers/adamw)
 - [Adan](https://optimi.benjaminwarner.dev/optimizers/adan)
+- [LaProp](https://optimi.benjaminwarner.dev/optimizers/laprop)
 - [Lion](https://optimi.benjaminwarner.dev/optimizers/lion)
 - [RAdam](https://optimi.benjaminwarner.dev/optimizers/radam)
 - [Ranger](https://optimi.benjaminwarner.dev/optimizers/ranger)

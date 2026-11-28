@@ -48,6 +48,7 @@ optimi implements the following optimizers:
 - [Adam](optimizers/adam.md)
 - [AdamW](optimizers/adamw.md)
 - [Adan](optimizers/adan.md)
+- [LaProp](optimizers/laprop.md)
 - [Lion](optimizers/lion.md)
 - [RAdam](optimizers/radam.md)
 - [Ranger](optimizers/ranger.md)
