@@ -153,7 +153,7 @@ for idx, batch in enumerate(dataloader):
     # `optimizer_accumulation=True` accumulates gradients into
     # optimizer states. set `optimizer_accumulation=False` to
     # update parameters by performing a full gradient release step
-    opt.optimizer_accumulation = (idx+1) % accumulation_steps != 0
+    opt.optimizer_accumulation = (idx + 1) % accumulation_steps != 0
 
     # calling backward on the model will peform the optimizer step
     # either accumulating gradients or updating model parameters
