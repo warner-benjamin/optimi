@@ -76,7 +76,7 @@ def _normalize_buffers(
 ) -> tuple[set[str], tuple[type[nn.Module], ...]]:
     if fp32_buffers is None:
         return set(), tuple()
-    if not isinstance(fp32_buffers, Iterable):
+    if isinstance(fp32_buffers, str) or not isinstance(fp32_buffers, Iterable):
         fp32_buffers = (fp32_buffers,)
 
     keywords = set()

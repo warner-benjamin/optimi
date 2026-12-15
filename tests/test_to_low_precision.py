@@ -42,6 +42,13 @@ class TinyLM(nn.Module):
         return self.head(x)
 
 
+class BufferSelectorModel(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.rope = RoPEBuffers()
+        self.encoder = RoPEBuffers()
+
+
 @pytest.mark.cpu
 @pytest.mark.skipif(not MIN_TORCH_2_1, reason="requires PyTorch 2.1+")
 def test_to_low_precision_default_preserves_embedding_and_rope_buffers():
@@ -107,3 +114,21 @@ def test_to_low_precision_fp32_buffers_accepts_module_types():
     to_low_precision(model, dtype=torch.bfloat16, fp32_buffers=(RoPEBuffers,))
     assert model.attn.rope.cos.dtype == torch.float32
     assert model.attn.rope.sin.dtype == torch.float32
+
+
+@pytest.mark.cpu
+@pytest.mark.skipif(not MIN_TORCH_2_1, reason="requires PyTorch 2.1+")
+def test_to_low_precision_fp32_buffers_accepts_single_keyword():
+    model = BufferSelectorModel()
+
+    to_low_precision(model, dtype=torch.bfloat16, fp32_buffers="RoPe")
+
+    assert model.rope.cos.dtype == torch.float32
+    assert model.encoder.cos.dtype == torch.bfloat16
+
+
+@pytest.mark.cpu
+@pytest.mark.skipif(not MIN_TORCH_2_1, reason="requires PyTorch 2.1+")
+def test_to_low_precision_fp32_buffers_rejects_invalid_selector():
+    with pytest.raises(TypeError, match="fp32_buffers items must be str or a nn.Module subclass type"):
+        to_low_precision(TinyLM(), fp32_buffers=1)
